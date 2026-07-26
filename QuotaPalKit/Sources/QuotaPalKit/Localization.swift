@@ -55,7 +55,8 @@ public enum AppLanguage: String, CaseIterable, Sendable, Identifiable {
 
 /// 本地化查表入口。
 public enum Localization {
-    static let defaultsKey = "QuotaPalInterfaceLanguage"
+    /// UserDefaults 键。App 层用 @AppStorage 绑同一个键，写入即被这里读到。
+    public static let defaultsKey = "QuotaPalInterfaceLanguage"
 
     /// 当前选择。未选过时为 `.system`。
     public static var current: AppLanguage {

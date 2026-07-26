@@ -96,15 +96,15 @@ actor MacNotificationCoordinator: QuotaEventSink {
                     else { continuation.resume(returning: granted) }
                 }
             }
-            return granted ? nil : "通知权限未开启，请在系统设置中允许 QuotaPal 通知。"
+            return granted ? nil : L("notifyPerm.denied")
         } catch {
-            return "请求通知权限失败：\(error.localizedDescription)"
+            return String(format: L("notifyPerm.requestFailed"), error.localizedDescription)
         }
     }
 
     func sendTestNotification() async -> String? {
         guard await authorizationAllowsDelivery() else {
-            return "通知权限未开启，请先允许 QuotaPal 通知。"
+            return L("notifyPerm.notGranted")
         }
         let intent = QuotaNotificationIntent(
             id: "\(Self.requestPrefix)test",
@@ -112,8 +112,8 @@ actor MacNotificationCoordinator: QuotaEventSink {
             kind: .warning,
             provider: .anthropic,
             quotaName: "test",
-            title: "QuotaPal 通知已开启",
-            body: "后续达到额度阈值或即将刷新时，会通过本机通知提醒你。",
+            title: L("notifyTest.title"),
+            body: L("notifyTest.body"),
             delivery: .immediate,
             triggerAt: Date()
         )
@@ -121,7 +121,7 @@ actor MacNotificationCoordinator: QuotaEventSink {
             try await replacePendingRequest(with: intent)
             return nil
         } catch {
-            return "发送测试通知失败：\(error.localizedDescription)"
+            return String(format: L("notifyTest.failed"), error.localizedDescription)
         }
     }
 

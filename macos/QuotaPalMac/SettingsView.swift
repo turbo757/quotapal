@@ -28,7 +28,8 @@ struct SettingsView: View {
     @State private var notificationError: String?
 
     // 语言切换仍只保存偏好；需要重建 NSApp / Bundle 才能完整生效。
-    @AppStorage("app.preferredLanguage") private var preferredLanguage: String = "zh-Hans"
+    /// 键名与 Localization.defaultsKey 一致，写入即生效（视图靠 App 层 .id 重建）。
+    @AppStorage(Localization.defaultsKey) private var preferredLanguage: String = AppLanguage.system.rawValue
     @AppStorage(DockIconVisibility.preferenceKey) private var showDockIcon: Bool = false
     @AppStorage(MacNotificationPreferenceKeys.enabled) private var notificationsEnabled = false
     @AppStorage(MacNotificationPreferenceKeys.warningEnabled) private var warningNotificationEnabled = true
@@ -49,7 +50,7 @@ struct SettingsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     // 通用
-                    sectionHeader("通用")
+                    sectionHeader(L("settings.section.general"))
                     groupCard {
                         languageRow
                         rowDivider
@@ -75,7 +76,7 @@ struct SettingsView: View {
                     }
 
                     // 通知：默认关闭，只在用户主动打开时申请系统权限。
-                    sectionHeader("通知")
+                    sectionHeader(L("settings.section.notifications"))
                     groupCard {
                         notificationMasterRow
                         if notificationsEnabled {
@@ -99,7 +100,7 @@ struct SettingsView: View {
                     }
 
                     // 关于
-                    sectionHeader("关于")
+                    sectionHeader(L("settings.section.about"))
                     groupCard {
                         versionRow
                         rowDivider
@@ -119,7 +120,7 @@ struct SettingsView: View {
     private var header: some View {
         HStack(spacing: 10) {
             BackChevronButton(action: onBack)
-            Text("设置").font(.title3.bold()).foregroundStyle(DS.Color.textPrimary)
+            Text(L("settings.title")).font(.title3.bold()).foregroundStyle(DS.Color.textPrimary)
             Spacer()
         }
     }
@@ -128,7 +129,7 @@ struct SettingsView: View {
 
     private var languageRow: some View {
         rowShell {
-            Text("语言").font(.system(size: 13.5)).foregroundStyle(DS.Color.textPrimary)
+            Text(L("settings.language")).font(.system(size: 13.5)).foregroundStyle(DS.Color.textPrimary)
             Spacer(minLength: 8)
             languagePill
         }
@@ -136,10 +137,11 @@ struct SettingsView: View {
 
     private var languagePill: some View {
         Menu {
-            Button("简体中文") { preferredLanguage = "zh-Hans" }
-            Button("繁體中文") { preferredLanguage = "zh-Hant" }
-            Button("English")  { preferredLanguage = "en" }
-            Button("日本語")    { preferredLanguage = "ja" }
+            // 只列有完整译文的语言：曾经预埋过「日本語」，但无对应文案表，
+            // 选了只会显示简体，属误导。
+            ForEach(AppLanguage.allCases) { lang in
+                Button(lang.displayName) { preferredLanguage = lang.rawValue }
+            }
         } label: {
             HStack(spacing: 6) {
                 Text(languageDisplayName)
@@ -157,23 +159,17 @@ struct SettingsView: View {
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
         .fixedSize()
-        // TODO(0.8+): 应用语言切换。当前仅写 UserDefaults，需重建 NSApp 才能换 Bundle。
     }
 
     private var languageDisplayName: String {
-        switch preferredLanguage {
-        case "zh-Hant": return "繁體中文"
-        case "en":      return "English"
-        case "ja":      return "日本語"
-        default:        return "简体中文"
-        }
+        (AppLanguage(rawValue: preferredLanguage) ?? .system).displayName
     }
 
     // MARK: 通用 · 开机自启
 
     private var launchAtLoginRow: some View {
         rowShell(verticalPadding: 8) {
-            Text("随系统启动").font(.system(size: 13.5)).foregroundStyle(DS.Color.textPrimary)
+            Text(L("settings.launchAtLogin")).font(.system(size: 13.5)).foregroundStyle(DS.Color.textPrimary)
             Spacer(minLength: 8)
             Toggle("", isOn: $launchAtLogin)
                 .labelsHidden()
@@ -187,7 +183,7 @@ struct SettingsView: View {
 
     private var dockIconRow: some View {
         rowShell(verticalPadding: 8) {
-            Text("在 Dock 展示图标").font(.system(size: 13.5)).foregroundStyle(DS.Color.textPrimary)
+            Text(L("settings.showDockIcon")).font(.system(size: 13.5)).foregroundStyle(DS.Color.textPrimary)
             Spacer(minLength: 8)
             Toggle("", isOn: $showDockIcon)
                 .labelsHidden()
@@ -205,10 +201,10 @@ struct SettingsView: View {
     private var notificationMasterRow: some View {
         rowShell(verticalPadding: 8) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("额度通知")
+                Text(L("settings.quotaNotifications"))
                     .font(.system(size: 13.5))
                     .foregroundStyle(DS.Color.textPrimary)
-                Text("由 Mac 本地采集触发，不上传额度数据")
+                Text(L("settings.notificationsFootnote"))
                     .font(.system(size: 10.5))
                     .foregroundStyle(DS.Color.textPrimary.opacity(0.4))
             }
@@ -225,7 +221,7 @@ struct SettingsView: View {
 
     private var warningNotificationRow: some View {
         rowShell(verticalPadding: 8) {
-            Toggle("接近上限", isOn: $warningNotificationEnabled)
+            Toggle(L("settings.warningThreshold"), isOn: $warningNotificationEnabled)
                 .toggleStyle(.switch)
                 .controlSize(.small)
                 .font(.system(size: 13))
@@ -247,7 +243,7 @@ struct SettingsView: View {
 
     private var exhaustedNotificationRow: some View {
         rowShell(verticalPadding: 8) {
-            Toggle("达到上限", isOn: $exhaustedNotificationEnabled)
+            Toggle(L("settings.exhaustedThreshold"), isOn: $exhaustedNotificationEnabled)
                 .toggleStyle(.switch)
                 .controlSize(.small)
                 .font(.system(size: 13))
@@ -262,7 +258,7 @@ struct SettingsView: View {
 
     private var resetSoonNotificationRow: some View {
         rowShell(verticalPadding: 8) {
-            Toggle("额度即将刷新", isOn: $resetSoonNotificationEnabled)
+            Toggle(L("settings.resetReminder"), isOn: $resetSoonNotificationEnabled)
                 .toggleStyle(.switch)
                 .controlSize(.small)
                 .font(.system(size: 13))
@@ -271,13 +267,13 @@ struct SettingsView: View {
             Spacer(minLength: 8)
             Menu {
                 ForEach([5, 15, 30, 60], id: \.self) { minutes in
-                    Button("提前 \(minutes) 分钟") {
+                    Button(String(format: L("settings.leadMinutes"), minutes)) {
                         resetLeadMinutes = minutes
                         notificationPreferencesChanged()
                     }
                 }
             } label: {
-                Text("提前 \(resetLeadMinutes) 分钟")
+                Text(String(format: L("settings.leadMinutes"), resetLeadMinutes))
                     .font(.system(size: 12.5))
                     .foregroundStyle(DS.Color.textPrimary.opacity(0.75))
             }
@@ -291,7 +287,7 @@ struct SettingsView: View {
                 notificationError = await notificationCoordinator.sendTestNotification()
             }
         } label: {
-            Text("发送测试通知")
+            Text(L("settings.sendTestNotification"))
                 .font(.system(size: 12.5, weight: .medium))
                 .foregroundStyle(Color(hex: 0x7FA5FF))
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -305,7 +301,7 @@ struct SettingsView: View {
 
     private var versionRow: some View {
         rowShell {
-            Text("版本").font(.system(size: 13.5)).foregroundStyle(DS.Color.textPrimary)
+            Text(L("settings.version")).font(.system(size: 13.5)).foregroundStyle(DS.Color.textPrimary)
             Spacer(minLength: 8)
             Text(Self.versionString())
                 .font(.system(size: 12.5, design: .monospaced))
@@ -317,7 +313,7 @@ struct SettingsView: View {
         Button {
             NSApplication.shared.terminate(nil)
         } label: {
-            Text("退出 QuotaPal")
+            Text(L("settings.quit"))
                 .font(.system(size: 13.5, weight: .medium))
                 .foregroundStyle(DS.Color.low)
                 .frame(maxWidth: .infinity)
@@ -365,7 +361,7 @@ struct SettingsView: View {
     private func setLaunch(_ on: Bool) {
         do { try LoginItem.setEnabled(on); launchError = nil }
         catch {
-            launchError = "设置开机自启失败：\(error.localizedDescription)"
+            launchError = String(format: L("settings.launchAtLoginFailed"), error.localizedDescription)
             launchAtLogin = LoginItem.isEnabled   // 回滚到真实状态
         }
     }
@@ -378,7 +374,7 @@ struct SettingsView: View {
             if applied {
                 dockIconError = nil
             } else {
-                dockIconError = "设置 Dock 图标失败，请重启 QuotaPal 后再试。"
+                dockIconError = L("settings.dockIconFailed")
                 showDockIcon = rollbackValue
                 DockIconVisibility.isEnabled = rollbackValue
                 _ = await DockIconVisibility.apply(rollbackValue)

@@ -137,7 +137,7 @@ struct DashboardScreen: View {
             Image(systemName: "exclamationmark.triangle")
                 .font(.system(size: 28, weight: .light))
                 .foregroundStyle(DS.Color.textPrimary.opacity(0.5))
-            Text("暂无可用配额数据")
+            Text(L("empty.title"))
                 .font(.headline)
                 .foregroundStyle(DS.Color.textPrimary.opacity(0.8))
             Text(message)
@@ -145,7 +145,7 @@ struct DashboardScreen: View {
                 .foregroundStyle(DS.Color.textPrimary.opacity(0.55))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 16)
-            Button("重试") { load() }
+            Button(L("action.retry")) { load() }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.small)
                 .padding(.top, 4)
@@ -179,7 +179,7 @@ struct DashboardScreen: View {
     }
 
     private var connectionSubtitle: String {
-        "本机采集 · 数据仅存于此 Mac"
+        L("panel.subtitle")
     }
 
     private func iconButton(_ systemName: String, _ action: @escaping () -> Void) -> some View {
@@ -204,7 +204,7 @@ struct DashboardScreen: View {
                 let cards = try await source.loadCards()
                 state = .loaded(cards)
             } catch QuotaDataError.noConfiguredProvider {
-                state = .failed("尚未检测到任何已配置的 provider。请确认 Claude Code、Codex 等工具已登录。")
+                state = .failed(L("empty.noProvider"))
             } catch {
                 state = .failed(error.localizedDescription)
             }
@@ -237,6 +237,6 @@ struct BackChevronButton: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("返回")
+        .accessibilityLabel(L("action.back"))
     }
 }

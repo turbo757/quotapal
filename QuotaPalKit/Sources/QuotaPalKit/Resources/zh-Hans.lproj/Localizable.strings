@@ -90,3 +90,38 @@
 "notify.warning.body" = "%1$@ 已使用 %2$@%%。";
 "notify.reset.title" = "%@ 额度即将刷新";
 "notify.reset.body" = "%1$@ 将在约 %2$d 分钟后刷新。";
+
+/* ===== 面板 ===== */
+"panel.subtitle" = "本机采集 · 数据仅存于此 Mac";
+"action.retry" = "重试";
+"action.back" = "返回";
+"empty.title" = "暂无可用配额数据";
+"empty.noProvider" = "尚未检测到任何已配置的 provider。请确认 Claude Code、Codex 等工具已登录。";
+
+/* ===== 设置页 ===== */
+"settings.title" = "设置";
+"settings.section.general" = "通用";
+"settings.section.notifications" = "通知";
+"settings.section.about" = "关于";
+"settings.language" = "语言";
+"settings.launchAtLogin" = "随系统启动";
+"settings.showDockIcon" = "在 Dock 展示图标";
+"settings.quotaNotifications" = "额度通知";
+"settings.notificationsFootnote" = "由 Mac 本地采集触发，不上传额度数据";
+"settings.warningThreshold" = "接近上限";
+"settings.exhaustedThreshold" = "达到上限";
+"settings.resetReminder" = "额度即将刷新";
+"settings.leadMinutes" = "提前 %d 分钟";
+"settings.sendTestNotification" = "发送测试通知";
+"settings.version" = "版本";
+"settings.quit" = "退出 QuotaPal";
+"settings.launchAtLoginFailed" = "设置开机自启失败：%@";
+"settings.dockIconFailed" = "设置 Dock 图标失败，请重启 QuotaPal 后再试。";
+
+/* ===== 通知权限与测试通知 ===== */
+"notifyPerm.denied" = "通知权限未开启，请在系统设置中允许 QuotaPal 通知。";
+"notifyPerm.requestFailed" = "请求通知权限失败：%@";
+"notifyPerm.notGranted" = "通知权限未开启，请先允许 QuotaPal 通知。";
+"notifyTest.title" = "QuotaPal 通知已开启";
+"notifyTest.body" = "后续达到额度阈值或即将刷新时，会通过本机通知提醒你。";
+"notifyTest.failed" = "发送测试通知失败：%@";
