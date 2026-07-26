@@ -37,4 +37,32 @@ final class LocalizationTests: XCTestCase {
     func testAllCasesCoverSystemPlusThreeLanguages() {
         XCTAssertEqual(AppLanguage.allCases.count, 4)
     }
+
+    // MARK: 格式化占位符
+
+    /// String(format:) 的占位符必须与实参类型严格匹配，错配会输出乱码甚至崩溃。
+    func testFormatSpecifiersProduceExpectedText() {
+        XCTAssertEqual(String(format: Localization.string("countdown.days", language: .simplifiedChinese), 3),
+                       "3 天")
+        XCTAssertEqual(String(format: Localization.string("countdown.hoursMinutes", language: .simplifiedChinese), 4, 27),
+                       "4 小时 27 分")
+        XCTAssertEqual(String(format: Localization.string("collect.httpError", language: .simplifiedChinese), 503),
+                       "接口返回 503")
+        XCTAssertEqual(String(format: Localization.string("quota.hours", language: .simplifiedChinese), "1.5"),
+                       "1.5 小时额度")
+    }
+
+    /// 通知正文里的百分号需转义为 %%，否则会被当成占位符吞掉。
+    func testPercentSignSurvivesFormatting() {
+        let body = String(format: Localization.string("notify.warning.body", language: .simplifiedChinese),
+                          "5 小时额度", "88")
+        XCTAssertEqual(body, "5 小时额度 已使用 88%。")
+    }
+
+    /// 多参数凭据错误按位置占位，顺序不能错。
+    func testPositionalArgumentsKeepOrder() {
+        let text = String(format: Localization.string("cred.unreadable", language: .simplifiedChinese),
+                          "Gemini CLI", "refresh_token 缺失")
+        XCTAssertEqual(text, "Gemini CLI 凭据无法读取：refresh_token 缺失")
+    }
 }

@@ -54,3 +54,39 @@
 /* ===== 探针：验证三语切换是否生效 ===== */
 "probe.subscription" = "订阅";
 "probe.fiveHour" = "5 小时额度";
+
+/* ===== 额度窗口名。%@ 为小时数（可能带小数），%d 为天数 ===== */
+"quota.fiveHour" = "5 小时额度";
+"quota.weekly" = "每周额度";
+"quota.hours" = "%@ 小时额度";
+"quota.days" = "%d 天额度";
+
+/* ===== provider 说明 ===== */
+"provider.localCollection" = "本地采集";
+
+/* ===== 采集层错误。%d 状态码，%@ 解析详情 ===== */
+"collect.httpError" = "接口返回 %d";
+"collect.decodeError" = "响应解析失败：%@";
+
+/* ===== 凭据错误。%1$@ 为工具名 ===== */
+"cred.notFound" = "%@ 未登录或未安装";
+"cred.missingAPIKey" = "%1$@ 缺少 %2$@，且未在本地配置找到 API key：%3$@";
+"cred.unsupportedAPIKey" = "%1$@ API key 不是 Token Plan key（期望 %2$@…）：%3$@";
+"cred.unreadable" = "%1$@ 凭据无法读取：%2$@";
+"cred.proxyManaged" = "%@ 由代理工具托管，请保持 Claude Code 运行以更新配额数据";
+
+/* ===== 凭据错误的具体成因 ===== */
+"cred.detail.kimiRelogin" = "refresh_token 缺失，请运行 kimi login";
+"cred.detail.cursorRelogin" = "refresh_token 缺失，请重新登录 Cursor";
+"cred.detail.cursorExpired" = "session expired，请重新登录 Cursor";
+"cred.detail.geminiRelogin" = "refresh_token 缺失，请重新运行 gemini auth";
+"cred.detail.geminiClientMissing" = "登录已过期；续期需设置 %1$@ 与 %2$@，或重新运行 gemini auth";
+"cred.detail.invalid" = "凭据已失效，请重新登录";
+
+/* ===== 通知。%1$@ provider/额度名，%2$@ 百分比或分钟数 ===== */
+"notify.exhausted.title" = "%@ 额度已用尽";
+"notify.exhausted.body" = "%1$@ 已使用 %2$@%%，等待额度刷新。";
+"notify.warning.title" = "%@ 额度即将用尽";
+"notify.warning.body" = "%1$@ 已使用 %2$@%%。";
+"notify.reset.title" = "%@ 额度即将刷新";
+"notify.reset.body" = "%1$@ 将在约 %2$d 分钟后刷新。";

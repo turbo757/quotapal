@@ -190,7 +190,7 @@ enum CardMapping {
             // 卡片保留 stale 状态，但对所有展示层统一提供“暂无获取到”。
             let presentedPrimary = stale ? nil : primary
             let presentedSecondary = stale ? nil : secondary
-            let lastValid = stale ? "暂无获取到" : nil
+            let lastValid = stale ? L("card.noData") : nil
 
             return ProviderCardModel(
                 id: provider.rawValue, provider: provider, providerName: name,
@@ -231,7 +231,9 @@ enum CardMapping {
     /// 近似判断短周期（NOTES：后端无显式 period 字段，按名称推断）。
     private static func isShortPeriod(_ name: String) -> Bool {
         let n = name.lowercased()
-        return n.contains("5") || n.contains("小时") || n.contains("hour")
+        // 三种语言都要覆盖：简体「小时」、繁体「小時」、英文 hour。
+        // 只写简体会让繁体界面下的主额度排序失效。
+        return n.contains("5") || n.contains("小时") || n.contains("小時") || n.contains("hour")
     }
 }
 

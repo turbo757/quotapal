@@ -35,15 +35,15 @@ public enum LocalCredentialError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .notFound(let tool):
-            return "\(tool) 未登录或未安装"
+            return String(format: L("cred.notFound"), tool)
         case .missingAPIKey(let tool, let variable, let checkedPaths):
-            return "\(tool) 缺少 \(variable)，且未在本地配置找到 API key：\(checkedPaths.joined(separator: ", "))"
+            return String(format: L("cred.missingAPIKey"), tool, variable, checkedPaths.joined(separator: ", "))
         case .unsupportedAPIKey(let tool, let expectedPrefix, let sources):
-            return "\(tool) API key 不是 Token Plan key（期望 \(expectedPrefix)…）：\(sources.joined(separator: ", "))"
+            return String(format: L("cred.unsupportedAPIKey"), tool, expectedPrefix, sources.joined(separator: ", "))
         case .unreadable(let tool, let detail):
-            return "\(tool) 凭据无法读取：\(detail)"
+            return String(format: L("cred.unreadable"), tool, detail)
         case .proxyManaged(let tool):
-            return "\(tool) 由代理工具托管，请保持 Claude Code 运行以更新配额数据"
+            return String(format: L("cred.proxyManaged"), tool)
         }
     }
 }
@@ -486,7 +486,7 @@ struct KimiCredentials {
 
     private static func refresh(using current: Stored) async throws -> KimiCredentials {
         guard !current.refresh_token.isEmpty else {
-            throw LocalCredentialError.unreadable(tool: "Kimi Code", detail: "refresh_token 缺失，请运行 kimi login")
+            throw LocalCredentialError.unreadable(tool: "Kimi Code", detail: L("cred.detail.kimiRelogin"))
         }
 
         return try await withFileLock(lockFile()) {
@@ -578,7 +578,7 @@ struct CursorCredentials {
         var creds = try load()
         if let expiresAt = creds.expiresAt, expiresAt.timeIntervalSinceNow < 5 * 60 {
             guard let refreshToken = creds.refreshToken, !refreshToken.isEmpty else {
-                throw LocalCredentialError.unreadable(tool: "Cursor", detail: "refresh_token 缺失，请重新登录 Cursor")
+                throw LocalCredentialError.unreadable(tool: "Cursor", detail: L("cred.detail.cursorRelogin"))
             }
             creds = try await refresh(refreshToken: refreshToken, source: creds.source)
         }
@@ -628,7 +628,7 @@ struct CursorCredentials {
             as: Response.self
         )
         if response.shouldLogout == true {
-            throw LocalCredentialError.unreadable(tool: "Cursor", detail: "session expired，请重新登录 Cursor")
+            throw LocalCredentialError.unreadable(tool: "Cursor", detail: L("cred.detail.cursorExpired"))
         }
         let newRefresh = response.refresh_token ?? refreshToken
         let refreshed = CursorCredentials(accessToken: response.access_token,
@@ -910,7 +910,7 @@ struct GeminiCredentials {
                                      expiresAt: expiresAt)
         }
         guard let refresh = stored.refresh_token, !refresh.isEmpty else {
-            throw LocalCredentialError.unreadable(tool: "Gemini CLI", detail: "refresh_token 缺失，请重新运行 gemini auth")
+            throw LocalCredentialError.unreadable(tool: "Gemini CLI", detail: L("cred.detail.geminiRelogin"))
         }
         let refreshed = try await refreshToken(refresh)
         stored.access_token = refreshed.access_token
@@ -949,8 +949,8 @@ struct GeminiCredentials {
               let clientSecret = env[clientSecretVariable], !clientSecret.isEmpty else {
             throw LocalCredentialError.unreadable(
                 tool: "Gemini CLI",
-                detail: "登录已过期；续期需设置 \(clientIDVariable) 与 \(clientSecretVariable)，"
-                    + "或重新运行 gemini auth")
+                detail: String(format: L("cred.detail.geminiClientMissing"),
+                               clientIDVariable, clientSecretVariable))
         }
         return try await CredentialHTTP.postForm(
             URL(string: "https://oauth2.googleapis.com/token")!,
@@ -1062,7 +1062,7 @@ private enum CredentialHTTP {
         }
         guard (200..<300).contains(http.statusCode) else {
             if http.statusCode == 401 || http.statusCode == 403 {
-                throw LocalCredentialError.unreadable(tool: "OAuth", detail: "凭据已失效，请重新登录")
+                throw LocalCredentialError.unreadable(tool: "OAuth", detail: L("cred.detail.invalid"))
             }
             throw LocalCredentialError.unreadable(tool: "OAuth", detail: "HTTP \(http.statusCode)")
         }

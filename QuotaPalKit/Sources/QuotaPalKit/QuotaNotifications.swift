@@ -161,8 +161,8 @@ public enum QuotaNotificationEvaluator {
                 kind: .exhausted,
                 provider: observation.provider,
                 quotaName: observation.quotaName,
-                title: "\(providerName) 额度已用尽",
-                body: "\(observation.displayName) 已使用 \(roundedPercent(observation.percent))%，等待额度刷新。",
+                title: String(format: L("notify.exhausted.title"), providerName),
+                body: String(format: L("notify.exhausted.body"), observation.displayName, roundedPercent(observation.percent)),
                 delivery: .immediate,
                 triggerAt: now
             ))
@@ -173,8 +173,8 @@ public enum QuotaNotificationEvaluator {
                 kind: .warning,
                 provider: observation.provider,
                 quotaName: observation.quotaName,
-                title: "\(providerName) 额度即将用尽",
-                body: "\(observation.displayName) 已使用 \(roundedPercent(observation.percent))%。",
+                title: String(format: L("notify.warning.title"), providerName),
+                body: String(format: L("notify.warning.body"), observation.displayName, roundedPercent(observation.percent)),
                 delivery: .immediate,
                 triggerAt: now
             ))
@@ -200,8 +200,8 @@ public enum QuotaNotificationEvaluator {
                 kind: .resetSoon,
                 provider: observation.provider,
                 quotaName: observation.quotaName,
-                title: "\(providerName) 额度即将刷新",
-                body: "\(observation.displayName) 将在约 \(displayedMinutes) 分钟后刷新。",
+                title: String(format: L("notify.reset.title"), providerName),
+                body: String(format: L("notify.reset.body"), observation.displayName, displayedMinutes),
                 delivery: .scheduled(fireAt),
                 triggerAt: fireAt
             ))

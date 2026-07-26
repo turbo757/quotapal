@@ -42,8 +42,8 @@ enum LocalCollectError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .http(let code): return "接口返回 \(code)"
-        case .decode(let detail): return "响应解析失败：\(detail)"
+        case .http(let code): return String(format: L("collect.httpError"), code)
+        case .decode(let detail): return String(format: L("collect.decodeError"), detail)
         }
     }
 }
@@ -51,7 +51,7 @@ enum LocalCollectError: LocalizedError {
 /// 合成一个「已配置、可见、轮询中」的 ProviderStatus（本地采集恒为真）。
 func makeLocalProviderStatus(provider: Provider, name: String) -> ProviderStatus {
     ProviderStatus(
-        key: provider.rawValue, name: name, description: "本地采集",
+        key: provider.rawValue, name: name, description: L("provider.localCollection"),
         configured: true, autoDetectable: true,
         pollingEnabled: true, dashboardVisible: true, isPolling: true
     )
@@ -179,12 +179,12 @@ struct ClaudeUsageCollector: LocalCollector {
 
         var quotas: [GenericQuota] = []
         if let w = usage.five_hour {
-            quotas.append(makeQuota(name: "five_hour", displayName: "5 小时额度",
+            quotas.append(makeQuota(name: "five_hour", displayName: L("quota.fiveHour"),
                                     percent: w.utilization,
                                     resetsAt: w.resets_at.flatMap(CollectorHTTP.iso8601.date(from:))))
         }
         if let w = usage.seven_day {
-            quotas.append(makeQuota(name: "seven_day", displayName: "每周额度",
+            quotas.append(makeQuota(name: "seven_day", displayName: L("quota.weekly"),
                                     percent: w.utilization,
                                     resetsAt: w.resets_at.flatMap(CollectorHTTP.iso8601.date(from:))))
         }
@@ -242,14 +242,14 @@ struct CodexUsageCollector: LocalCollector {
         if let w = usage.rate_limit?.primary_window {
             quotas.append(makeQuota(name: "primary",
                                     displayName: Self.windowName(w.limit_window_seconds,
-                                                                 fallback: "5 小时额度"),
+                                                                 fallback: L("quota.fiveHour")),
                                     percent: w.used_percent,
                                     resetsAt: w.reset_at.map { Date(timeIntervalSince1970: $0) }))
         }
         if let w = usage.rate_limit?.secondary_window {
             quotas.append(makeQuota(name: "secondary",
                                     displayName: Self.windowName(w.limit_window_seconds,
-                                                                 fallback: "每周额度"),
+                                                                 fallback: L("quota.weekly")),
                                     percent: w.used_percent,
                                     resetsAt: w.reset_at.map { Date(timeIntervalSince1970: $0) }))
         }
@@ -268,10 +268,10 @@ struct CodexUsageCollector: LocalCollector {
             let rounded = (hours * 10).rounded() / 10
             let text = rounded == rounded.rounded()
                 ? String(Int(rounded)) : String(format: "%.1f", rounded)
-            return "\(text) 小时额度"
+            return String(format: L("quota.hours"), text)
         }
         let days = Int((seconds / 86400).rounded())
-        return days == 7 ? "每周额度" : "\(days) 天额度"
+        return days == 7 ? L("quota.weekly") : String(format: L("quota.days"), days)
     }
 
     private func makeQuota(name: String, displayName: String,
