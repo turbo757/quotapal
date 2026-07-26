@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  public-repo-check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public repository hygiene
+        run: bash scripts/ci/check-public-repo.sh
+
+  swift-packages:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show toolchain
+        run: swift --version
+      - name: Test QuotaPalKit
+        run: swift test --package-path QuotaPalKit
+      - name: Test QuotaPalStore
+        run: swift test --package-path QuotaPalStore
+
+  unsigned-macos-build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode version
+        run: xcodebuild -version
+      - name: Build macOS app
+        run: >-
+          xcodebuild
+          -workspace QuotaPal.xcworkspace
+          -scheme QuotaPalMac
+          -configuration Debug
+          -derivedDataPath "$RUNNER_TEMP/quotapal-macos"
+          CODE_SIGNING_ALLOWED=NO
+          build

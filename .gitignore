@@ -1,0 +1,37 @@
+.DS_Store
+.git-ios-backup/
+.cache/
+.claude/
+.codex/
+.swiftpm/
+*.xcresult
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.derivedData/
+.dd*/
+
+# 临时验证截图
+*-check.png
+*-verify*.png
+
+# Swift Package Manager
+.build/
+.derivedDataMac/
+.derivedDataWS/
+
+# 顶层 workspace：保留 contents.xcworkspacedata，仅忽略个人状态
+/QuotaPal.xcworkspace/xcuserdata/
+
+# Maintainer/contributor-local signing and cloud overrides
+/Config/Local.xcconfig
+
+# 独立 SPM 包的 Package.resolved 是 swift build/test 本地产物（冗余）；
+# app 依赖锁定以各 .xcodeproj 内的 Package.resolved 为准
+/QuotaPalKit/Package.resolved
+/QuotaPalStore/Package.resolved
+
+# Local one-off tooling; reproducible project utilities belong in /scripts/
+/script/

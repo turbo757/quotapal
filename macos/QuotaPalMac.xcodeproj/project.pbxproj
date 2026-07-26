@@ -1,0 +1,276 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C700000000000000000012 /* QuotaPalKit in Frameworks */ = {isa = PBXBuildFile; productRef = C700000000000000000011 /* QuotaPalKit */; };
+		C700000000000000000022 /* QuotaPalStore in Frameworks */ = {isa = PBXBuildFile; productRef = C700000000000000000021 /* QuotaPalStore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		C700000000000000000003 /* QuotaPalMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QuotaPalMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		C700000000000000000004 /* QuotaPalMac */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = QuotaPalMac;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C700000000000000000007 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C700000000000000000012 /* QuotaPalKit in Frameworks */,
+				C700000000000000000022 /* QuotaPalStore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C700000000000000000005 = {
+			isa = PBXGroup;
+			children = (
+				C700000000000000000004 /* QuotaPalMac */,
+				C700000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C700000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C700000000000000000003 /* QuotaPalMac.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C700000000000000000001 /* QuotaPalMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C70000000000000000000D /* Build configuration list for PBXNativeTarget "QuotaPalMac" */;
+			buildPhases = (
+				C700000000000000000008 /* Sources */,
+				C700000000000000000007 /* Frameworks */,
+				C700000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C700000000000000000004 /* QuotaPalMac */,
+			);
+			name = QuotaPalMac;
+			packageProductDependencies = (
+				C700000000000000000011 /* QuotaPalKit */,
+				C700000000000000000021 /* QuotaPalStore */,
+			);
+			productName = QuotaPalMac;
+			productReference = C700000000000000000003 /* QuotaPalMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C700000000000000000002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					C700000000000000000001 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+				};
+			};
+			buildConfigurationList = C70000000000000000000A /* Build configuration list for PBXProject "QuotaPalMac" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C700000000000000000005;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C700000000000000000010 /* XCLocalSwiftPackageReference "../QuotaPalKit" */,
+				C700000000000000000020 /* XCLocalSwiftPackageReference "../QuotaPalStore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C700000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C700000000000000000001 /* QuotaPalMac */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C700000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C700000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		C70000000000000000000B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C70000000000000000000C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C70000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 11;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.quotapal.macos;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C70000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 11;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.quotapal.macos;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C70000000000000000000A /* Build configuration list for PBXProject "QuotaPalMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C70000000000000000000B /* Debug */,
+				C70000000000000000000C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C70000000000000000000D /* Build configuration list for PBXNativeTarget "QuotaPalMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C70000000000000000000E /* Debug */,
+				C70000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C700000000000000000010 /* XCLocalSwiftPackageReference "../QuotaPalKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../QuotaPalKit;
+		};
+		C700000000000000000020 /* XCLocalSwiftPackageReference "../QuotaPalStore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../QuotaPalStore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C700000000000000000011 /* QuotaPalKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QuotaPalKit;
+		};
+		C700000000000000000021 /* QuotaPalStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QuotaPalStore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C700000000000000000002 /* Project object */;
+}

@@ -1,0 +1,7 @@
+// Copy to Config/Local.xcconfig for local release/signing notes.
+// The open-source projects intentionally do not include a DEVELOPMENT_TEAM.
+// Select your team and change the bundle identifiers in Xcode when a signed
+// release build is required. Never commit credentials.
+
+DEVELOPMENT_TEAM =
+QP_MACOS_BUNDLE_IDENTIFIER = dev.quotapal.macos
