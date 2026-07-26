@@ -1,13 +1,20 @@
 # QuotaPal
 
+English | [简体中文](./README.zh-CN.md)
+
 **Local-first AI quota monitor for macOS.**
 
 QuotaPal collects usage limits from AI tools already signed in on your Mac,
 stores snapshots locally, and shows them in a native menu bar interface.
 Provider credentials stay on the Mac.
 
+<img src="./docs/images/menubar-panel.png" alt="QuotaPal menu bar panel" width="380">
+
 > Current version: **1.0.0 macOS local release**. The 1.0 source tree does not
 > contain an iOS target, LAN server, pairing, Bonjour, or cross-network runtime.
+>
+> The application interface is currently Simplified Chinese only. Localization
+> is not yet implemented; see the screenshot above for what to expect.
 
 ## What works
 
