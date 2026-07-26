@@ -1,0 +1,6 @@
+/* Language selection */
+"language.system" = "System";
+
+/* Probe: verifies three-language switching */
+"probe.subscription" = "Subscription";
+"probe.fiveHour" = "5-hour limit";

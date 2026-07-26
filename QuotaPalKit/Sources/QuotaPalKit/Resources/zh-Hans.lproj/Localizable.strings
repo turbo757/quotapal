@@ -1,0 +1,6 @@
+/* 语言选择 */
+"language.system" = "跟随系统";
+
+/* 探针：用于验证三语切换是否生效 */
+"probe.subscription" = "订阅";
+"probe.fiveHour" = "5 小时额度";
