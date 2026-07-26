@@ -81,21 +81,21 @@ public enum CollectFailureDisplay: String, Sendable, Equatable, CaseIterable {
     /// 卡片副行短文案。
     public var title: String {
         switch self {
-        case .needsLogin:   return "需登录"
-        case .needsReLogin: return "需重新登录"
-        case .needsAPIKey:  return "API key 不可用"
-        case .proxyManaged: return "由代理托管"
-        case .temporary:    return "暂时取不到数据"
+        case .needsLogin:   return L("failure.needsLogin.title")
+        case .needsReLogin: return L("failure.needsReLogin.title")
+        case .needsAPIKey:  return L("failure.needsAPIKey.title")
+        case .proxyManaged: return L("failure.proxyManaged.title")
+        case .temporary:    return L("failure.temporary.title")
         }
     }
 
     /// 操作提示；nil 表示用户无需、也无法做任何事。
     public var hint: String? {
         switch self {
-        case .needsLogin:   return "登录该工具后自动出现"
-        case .needsReLogin: return "重新登录该工具"
-        case .needsAPIKey:  return "检查本地配置中的 API key"
-        case .proxyManaged: return "保持 Claude Code 运行以更新数据"
+        case .needsLogin:   return L("failure.needsLogin.hint")
+        case .needsReLogin: return L("failure.needsReLogin.hint")
+        case .needsAPIKey:  return L("failure.needsAPIKey.hint")
+        case .proxyManaged: return L("failure.proxyManaged.hint")
         case .temporary:    return nil
         }
     }

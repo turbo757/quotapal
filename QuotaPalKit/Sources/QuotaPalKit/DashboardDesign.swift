@@ -127,13 +127,13 @@ public enum DisplayStatus: Int, Sendable {
     /// 中文状态名。
     public var label: String {
         switch self {
-        case .ample:       return "充足"
-        case .watch:       return "留意"
-        case .tight:       return "偏紧"
-        case .low:         return "低额度"
-        case .depleted:    return "已耗尽"
-        case .stale:       return "待刷新"
-        case .unavailable: return "不可用"
+        case .ample:       return L("status.ample")
+        case .watch:       return L("status.watch")
+        case .tight:       return L("status.tight")
+        case .low:         return L("status.low")
+        case .depleted:    return L("status.depleted")
+        case .stale:       return L("status.stale")
+        case .unavailable: return L("status.unavailable")
         }
     }
 
@@ -188,7 +188,7 @@ public enum BillingKind: Sendable { case plan, api }
 
 /// 单行额度展示数据。
 public struct QuotaLine: Equatable, Sendable {
-    public let name: String          // "5 小时额度"
+    public let name: String
     public let percent: Double?      // 0–100，剩余百分比（数据层存已用，映射时反转）
     public let resetAt: Date?
     public let resetFallback: String?
@@ -394,15 +394,15 @@ public struct CountdownText: View {
     }
 
     public static func format(_ seconds: TimeInterval, omitSuffix: Bool) -> String {
-        let suffix = omitSuffix ? "" : "后重置"
-        guard seconds >= 60 else { return "即将重置" }
+        let suffix = omitSuffix ? "" : L("countdown.suffix")
+        guard seconds >= 60 else { return L("countdown.soon") }
         let totalMin = Int(seconds / 60)
         let days = totalMin / 1440
         let hours = (totalMin % 1440) / 60
         let mins = totalMin % 60
-        if days >= 1 { return "\(days) 天\(suffix)" }
-        if hours >= 1 { return "\(hours) 小时 \(mins) 分\(suffix)" }
-        return "\(mins) 分\(suffix)"
+        if days >= 1 { return String(format: L("countdown.days"), days) + suffix }
+        if hours >= 1 { return String(format: L("countdown.hoursMinutes"), hours, mins) + suffix }
+        return String(format: L("countdown.minutes"), mins) + suffix
     }
 }
 
@@ -502,7 +502,7 @@ public struct ProviderCard: View {
                 Text(model.providerName)
                     .font(DS.Font.cardName)
                     .foregroundStyle(isDimmed ? DS.Color.stale : DS.Color.textPrimary)
-                Text(model.billing == .api ? "接口" : "订阅")
+                Text(model.billing == .api ? L("billing.api") : L("billing.plan"))
                     .font(DS.Font.typeTag)
                     .foregroundStyle(DS.Color.textPrimary.opacity(0.45))
             }
@@ -514,12 +514,12 @@ public struct ProviderCard: View {
     // 订阅卡主体：kicker → 大数字 + 倒计时 → 进度条 → 次额度行
     @ViewBuilder private var planBody: some View {
         if status == .stale {
-            Text("额度数据")
+            Text(L("card.quotaSection"))
                 .font(DS.Font.quotaLabel)
                 .foregroundStyle(DS.Color.textSecondary)
                 .padding(.top, 15)
 
-            Text(model.lastValidText ?? "暂无获取到")
+            Text(model.lastValidText ?? L("card.noData"))
                 .font(DS.Font.valueApi)
                 .foregroundStyle(DS.Color.stale.opacity(0.7))
                 .padding(.top, 7)
@@ -565,7 +565,7 @@ public struct ProviderCard: View {
 
     // 接口卡主体：kicker → ✓ 可用 / — 不可用
     @ViewBuilder private var apiBody: some View {
-        Text("接口额度")
+        Text(L("card.apiQuota"))
             .font(DS.Font.quotaLabel)
             .foregroundStyle(DS.Color.textSecondary)
             .padding(.top, 14)
@@ -578,7 +578,7 @@ public struct ProviderCard: View {
             }
             .padding(.top, 7)
             UnavailableBar().padding(.top, 10)
-            Text("暂不可用")
+            Text(L("card.unavailable"))
                 .font(DS.Font.captionMono)
                 .foregroundStyle(DS.Color.unavailable.opacity(0.7))
                 .padding(.top, 9)
@@ -587,7 +587,7 @@ public struct ProviderCard: View {
                 Image(systemName: "checkmark")
                     .font(.system(size: 16, weight: .heavy))
                     .foregroundStyle(status.color)
-                Text("可用")
+                Text(L("card.available"))
                     .font(DS.Font.valueApi)
                     .foregroundStyle(DS.Color.textPrimary)
             }
@@ -677,7 +677,7 @@ public struct ConnectionHeader<TrailingExtras: View>: View {
                                    : .default, value: isRefreshing)
                 }
                 .disabled(isRefreshing)
-                .accessibilityLabel("刷新")
+                .accessibilityLabel(L("action.refresh"))
             }
 
             HStack(spacing: 7) {
@@ -704,11 +704,11 @@ public struct ConnectionHeader<TrailingExtras: View>: View {
     private var statusText: String {
         switch connection {
         case .connected(let date):
-            return "已连接 · 更新于 \(Self.timeFormatter.string(from: date))"
+            return String(format: L("conn.connected"), Self.timeFormatter.string(from: date))
         case .needsRefresh:
-            return "数据待刷新"
+            return L("conn.stale")
         case .error:
-            return "连接异常 · 显示上次数据"
+            return L("conn.error")
         }
     }
 
@@ -808,7 +808,7 @@ public struct ProviderCardCompact: View {
                     Text(model.providerName)
                         .font(.system(size: 13.5, weight: .semibold))
                         .foregroundStyle(DS.Color.textPrimary)
-                    Text(model.billing == .api ? "接口" : "订阅")
+                    Text(model.billing == .api ? L("billing.api") : L("billing.plan"))
                         .font(.system(size: 11))
                         .foregroundStyle(DS.Color.textPrimary.opacity(0.40))
                 }
@@ -865,7 +865,7 @@ public struct ProviderCardCompact: View {
                 Image(systemName: "checkmark")
                     .font(.system(size: 11, weight: .heavy))
                     .foregroundStyle(status.color)
-                Text("可用")
+                Text(L("card.available"))
                     .font(.system(size: 13, weight: .heavy))
                     .foregroundStyle(status.color)
             }
@@ -876,13 +876,13 @@ public struct ProviderCardCompact: View {
     private var subtitleText: String? {
         // 取不到数据时给出具体原因与可做的事，而不是一律「暂不可用」。
         if status == .unavailable {
-            guard let failure = model.failure else { return "暂不可用" }
+            guard let failure = model.failure else { return L("card.unavailable") }
             if let hint = failure.hint { return "\(failure.title) · \(hint)" }
             return failure.title
         }
         if status == .stale, let lv = model.lastValidText { return lv }
         guard let primary = model.primary, model.billing == .plan else {
-            return model.billing == .api ? "接口额度" : nil
+            return model.billing == .api ? L("card.apiQuota") : nil
         }
         let reset = countdownString(resetAt: primary.resetAt, fallback: primary.resetFallback)
         return "\(primary.name) · \(reset)"
@@ -975,8 +975,8 @@ private struct QuotaScaleBar: View {
             .frame(height: 8)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("剩余额度")
-        .accessibilityValue(percent.map { "\(Int($0.rounded()))%" } ?? "无数据")
+        .accessibilityLabel(L("a11y.remainingQuota"))
+        .accessibilityValue(percent.map { "\(Int($0.rounded()))%" } ?? L("a11y.noData"))
     }
 
     private static let cursorWidth: CGFloat = 2

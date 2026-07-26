@@ -1,6 +1,56 @@
-/* 语言选择 */
+/* ===== 语言选择 ===== */
 "language.system" = "跟随系统";
 
-/* 探针：用于验证三语切换是否生效 */
+/* ===== 视觉状态（规范 §3.1）===== */
+"status.ample" = "充足";
+"status.watch" = "留意";
+"status.tight" = "偏紧";
+"status.low" = "低额度";
+"status.depleted" = "已耗尽";
+"status.stale" = "待刷新";
+"status.unavailable" = "不可用";
+
+/* ===== 计费类型 ===== */
+"billing.plan" = "订阅";
+"billing.api" = "接口";
+
+/* ===== 卡片 ===== */
+"card.quotaSection" = "额度数据";
+"card.apiQuota" = "接口额度";
+"card.noData" = "暂无获取到";
+"card.unavailable" = "暂不可用";
+"card.available" = "可用";
+
+/* ===== 倒计时。suffix 拼在时长之后，omitSuffix 时为空串 ===== */
+"countdown.suffix" = "后重置";
+"countdown.soon" = "即将重置";
+"countdown.days" = "%d 天";
+"countdown.hoursMinutes" = "%1$d 小时 %2$d 分";
+"countdown.minutes" = "%d 分";
+
+/* ===== 连接状态。%@ 为更新时刻 ===== */
+"conn.connected" = "已连接 · 更新于 %@";
+"conn.stale" = "数据待刷新";
+"conn.error" = "连接异常 · 显示上次数据";
+
+/* ===== 操作 ===== */
+"action.refresh" = "刷新";
+
+/* ===== 无障碍 ===== */
+"a11y.remainingQuota" = "剩余额度";
+"a11y.noData" = "无数据";
+
+/* ===== 取不到数据的原因与可做的事 ===== */
+"failure.needsLogin.title" = "需登录";
+"failure.needsLogin.hint" = "登录该工具后自动出现";
+"failure.needsReLogin.title" = "需重新登录";
+"failure.needsReLogin.hint" = "重新登录该工具";
+"failure.needsAPIKey.title" = "API key 不可用";
+"failure.needsAPIKey.hint" = "检查本地配置中的 API key";
+"failure.proxyManaged.title" = "由代理托管";
+"failure.proxyManaged.hint" = "保持 Claude Code 运行以更新数据";
+"failure.temporary.title" = "暂时取不到数据";
+
+/* ===== 探针：验证三语切换是否生效 ===== */
 "probe.subscription" = "订阅";
 "probe.fiveHour" = "5 小时额度";
