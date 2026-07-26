@@ -181,21 +181,25 @@ struct ClaudeUsageCollector: LocalCollector {
         if let w = usage.five_hour {
             quotas.append(makeQuota(name: "five_hour", displayName: L("quota.fiveHour"),
                                     percent: w.utilization,
-                                    resetsAt: w.resets_at.flatMap(CollectorHTTP.iso8601.date(from:))))
+                                    resetsAt: w.resets_at.flatMap(CollectorHTTP.iso8601.date(from:)),
+                                    windowSeconds: 5 * 3600))
         }
         if let w = usage.seven_day {
             quotas.append(makeQuota(name: "seven_day", displayName: L("quota.weekly"),
                                     percent: w.utilization,
-                                    resetsAt: w.resets_at.flatMap(CollectorHTTP.iso8601.date(from:))))
+                                    resetsAt: w.resets_at.flatMap(CollectorHTTP.iso8601.date(from:)),
+                                    windowSeconds: 7 * 86400))
         }
         let response = CurrentResponse(capturedAt: Date(), quotas: quotas, promo: nil)
         return .current(provider: .anthropic, response: response)
     }
 
     private func makeQuota(name: String, displayName: String,
-                           percent: Double, resetsAt: Date?) -> GenericQuota {
+                           percent: Double, resetsAt: Date?,
+                           windowSeconds: Double? = nil) -> GenericQuota {
         GenericQuota(name: name, displayName: displayName, status: .healthy,
-                     value: .utilization(percent), resetsAt: resetsAt)
+                     value: .utilization(percent), resetsAt: resetsAt,
+                     windowSeconds: windowSeconds)
     }
 }
 
@@ -236,22 +240,24 @@ struct CodexUsageCollector: LocalCollector {
         do { usage = try JSONDecoder().decode(Usage.self, from: data) }
         catch { throw LocalCollectError.decode("\(error)") }
 
-        // name 是 SQLite 历史与通知账本的键，保持 primary/secondary 不变；
-        // 只有展示名按 limit_window_seconds 判定实际窗口。
+        // name 是 SQLite 历史与通知账本的键，保持 primary/secondary 不变。
+        // 窗口长度随快照落库，展示名在渲染时按当前语言推导（见 QuotaLabel）。
         var quotas: [GenericQuota] = []
         if let w = usage.rate_limit?.primary_window {
             quotas.append(makeQuota(name: "primary",
                                     displayName: Self.windowName(w.limit_window_seconds,
                                                                  fallback: L("quota.fiveHour")),
                                     percent: w.used_percent,
-                                    resetsAt: w.reset_at.map { Date(timeIntervalSince1970: $0) }))
+                                    resetsAt: w.reset_at.map { Date(timeIntervalSince1970: $0) },
+                                    windowSeconds: w.limit_window_seconds))
         }
         if let w = usage.rate_limit?.secondary_window {
             quotas.append(makeQuota(name: "secondary",
                                     displayName: Self.windowName(w.limit_window_seconds,
                                                                  fallback: L("quota.weekly")),
                                     percent: w.used_percent,
-                                    resetsAt: w.reset_at.map { Date(timeIntervalSince1970: $0) }))
+                                    resetsAt: w.reset_at.map { Date(timeIntervalSince1970: $0) },
+                                    windowSeconds: w.limit_window_seconds))
         }
         // accountId 模型为 Int，但 Codex 用字符串 user-id；映射不使用该字段，置 0。
         let response = CodexSnapshot(accountId: 0, capturedAt: Date(), creditsBalance: 0,
@@ -260,24 +266,18 @@ struct CodexUsageCollector: LocalCollector {
     }
 
     /// 由窗口长度生成展示名；后端未给该字段时回退到位置默认值。
+    /// 推导逻辑收敛在 QuotaLabel，避免与渲染时那份漂移。
     static func windowName(_ seconds: Double?, fallback: String) -> String {
         guard let seconds, seconds > 0 else { return fallback }
-        let hours = seconds / 3600
-        if hours < 24 {
-            // 5 小时窗口是最常见形态，整点则不带小数。
-            let rounded = (hours * 10).rounded() / 10
-            let text = rounded == rounded.rounded()
-                ? String(Int(rounded)) : String(format: "%.1f", rounded)
-            return String(format: L("quota.hours"), text)
-        }
-        let days = Int((seconds / 86400).rounded())
-        return days == 7 ? L("quota.weekly") : String(format: L("quota.days"), days)
+        return QuotaLabel.window(seconds)
     }
 
     private func makeQuota(name: String, displayName: String,
-                           percent: Double, resetsAt: Date?) -> GenericQuota {
+                           percent: Double, resetsAt: Date?,
+                           windowSeconds: Double? = nil) -> GenericQuota {
         GenericQuota(name: name, displayName: displayName, status: .healthy,
-                     value: .utilization(percent), resetsAt: resetsAt)
+                     value: .utilization(percent), resetsAt: resetsAt,
+                     windowSeconds: windowSeconds)
     }
 }
 

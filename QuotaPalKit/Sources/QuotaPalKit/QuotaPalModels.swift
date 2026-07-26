@@ -233,6 +233,9 @@ public struct GenericQuota: Codable, Identifiable, Sendable {
     public let projectedUtil: Double?
     public let source: String?
     public let headroom: Double?             // Codex 独有
+    /// 额度窗口长度（秒）。展示名在渲染时按它推导，故切换语言后旧快照也能跟着变。
+    /// 可选：老快照没有该字段，此时回退到落库时的 displayName。
+    public let windowSeconds: Double?
 
     public var id: String { name }
 
@@ -250,7 +253,8 @@ public struct GenericQuota: Codable, Identifiable, Sendable {
         currentRate: Double? = nil,
         projectedUtil: Double? = nil,
         source: String? = nil,
-        headroom: Double? = nil
+        headroom: Double? = nil,
+        windowSeconds: Double? = nil
     ) {
         self.name = name
         self.displayName = displayName
@@ -266,6 +270,7 @@ public struct GenericQuota: Codable, Identifiable, Sendable {
         self.projectedUtil = projectedUtil
         self.source = source
         self.headroom = headroom
+        self.windowSeconds = windowSeconds
     }
 
     /// CodingKeys：固定字段
@@ -274,6 +279,7 @@ public struct GenericQuota: Codable, Identifiable, Sendable {
         case isStale, lastUpdatedAt, ageSeconds
         case resetsAt, timeUntilReset, timeUntilResetSeconds
         case currentRate, projectedUtil, source, headroom
+        case windowSeconds
     }
 
     public init(from decoder: Decoder) throws {
@@ -291,6 +297,7 @@ public struct GenericQuota: Codable, Identifiable, Sendable {
         projectedUtil = try c.decodeIfPresent(Double.self, forKey: .projectedUtil)
         source = try c.decodeIfPresent(String.self, forKey: .source)
         headroom = try c.decodeIfPresent(Double.self, forKey: .headroom)
+        windowSeconds = try c.decodeIfPresent(Double.self, forKey: .windowSeconds)
 
         // ⚠️ 解 value：用 dynamic keys 探测 JSON 里实际有哪些字段
         // 优先级：utilization (Anthropic/Codex) > used/limit/format (Cursor) > 默认 0
@@ -326,6 +333,7 @@ public struct GenericQuota: Codable, Identifiable, Sendable {
         try c.encodeIfPresent(projectedUtil, forKey: .projectedUtil)
         try c.encodeIfPresent(source, forKey: .source)
         try c.encodeIfPresent(headroom, forKey: .headroom)
+        try c.encodeIfPresent(windowSeconds, forKey: .windowSeconds)
 
         // value 用 raw container 编码（与 decode 对称）
         var raw = encoder.container(keyedBy: DynamicCodingKeys.self)

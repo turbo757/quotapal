@@ -110,7 +110,10 @@ enum CardMapping {
         DashboardQuotaItem(
             id: "\(provider.rawValue)-\(quota.name)", provider: provider,
             providerName: providerName, sourceLabel: sourceLabel,
-            quotaName: quota.displayName, percent: quota.utilizationPercent,
+            quotaName: QuotaLabel.text(name: quota.name,
+                                       windowSeconds: quota.windowSeconds,
+                                       fallback: quota.displayName),
+            percent: quota.utilizationPercent,
             status: quota.status, resetText: quota.timeUntilResetText,
             resetAt: quota.resetsAt, capturedAt: quota.lastUpdatedAt ?? capturedAt,
             planTag: planTag, creditBalance: creditBalance, errorMessage: nil
