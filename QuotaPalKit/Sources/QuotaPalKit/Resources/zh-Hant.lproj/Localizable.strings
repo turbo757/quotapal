@@ -1,6 +1,130 @@
-/* 語言選擇 */
+/* 台灣正體。用語依當地軟體慣例，非簡繁字形直轉：
+   登录→登入、设置→設定、刷新→重新整理、接口→API、数据→資料。 */
+
+/* ===== 語言選擇 ===== */
 "language.system" = "跟隨系統";
 
-/* 探針：用於驗證三語切換是否生效 */
+/* ===== 視覺狀態（規範 §3.1）===== */
+"status.ample" = "充足";
+"status.watch" = "留意";
+"status.tight" = "偏緊";
+"status.low" = "額度偏低";
+"status.depleted" = "已用盡";
+"status.stale" = "待更新";
+"status.unavailable" = "無法使用";
+
+/* ===== 計費類型 ===== */
+"billing.plan" = "訂閱";
+"billing.api" = "API";
+
+/* ===== 卡片 ===== */
+"card.quotaSection" = "額度資料";
+"card.apiQuota" = "API 額度";
+"card.noData" = "尚未取得";
+"card.unavailable" = "暫時無法使用";
+"card.available" = "可用";
+
+/* ===== 倒數。suffix 接在時長之後，omitSuffix 時為空字串 ===== */
+"countdown.suffix" = "後重設";
+"countdown.soon" = "即將重設";
+"countdown.days" = "%d 天";
+"countdown.hoursMinutes" = "%1$d 小時 %2$d 分";
+"countdown.minutes" = "%d 分";
+
+/* ===== 連線狀態。%@ 為更新時刻 ===== */
+"conn.connected" = "已連線 · 更新於 %@";
+"conn.stale" = "資料待更新";
+"conn.error" = "連線異常 · 顯示上次資料";
+
+/* ===== 操作 ===== */
+"action.refresh" = "重新整理";
+
+/* ===== 輔助使用 ===== */
+"a11y.remainingQuota" = "剩餘額度";
+"a11y.noData" = "無資料";
+
+/* ===== 取不到資料的原因與可做的事 ===== */
+"failure.needsLogin.title" = "需登入";
+"failure.needsLogin.hint" = "登入該工具後會自動出現";
+"failure.needsReLogin.title" = "需重新登入";
+"failure.needsReLogin.hint" = "重新登入該工具";
+"failure.needsAPIKey.title" = "API key 無法使用";
+"failure.needsAPIKey.hint" = "檢查本機設定中的 API key";
+"failure.proxyManaged.title" = "由代理工具託管";
+"failure.proxyManaged.hint" = "保持 Claude Code 執行以更新資料";
+"failure.temporary.title" = "暫時取不到資料";
+
+/* ===== 探針：驗證三語切換是否生效 ===== */
 "probe.subscription" = "訂閱";
 "probe.fiveHour" = "5 小時額度";
+
+/* ===== 額度時段名。%@ 為小時數（可能帶小數），%d 為天數 ===== */
+"quota.fiveHour" = "5 小時額度";
+"quota.weekly" = "每週額度";
+"quota.hours" = "%@ 小時額度";
+"quota.days" = "%d 天額度";
+
+/* ===== provider 說明 ===== */
+"provider.localCollection" = "本機擷取";
+
+/* ===== 擷取層錯誤。%d 狀態碼，%@ 解析詳情 ===== */
+"collect.httpError" = "API 回應 %d";
+"collect.decodeError" = "回應解析失敗：%@";
+
+/* ===== 憑證錯誤。%1$@ 為工具名 ===== */
+"cred.notFound" = "%@ 未登入或未安裝";
+"cred.missingAPIKey" = "%1$@ 缺少 %2$@，且未在本機設定中找到 API key：%3$@";
+"cred.unsupportedAPIKey" = "%1$@ 的 API key 不是 Token Plan key（應為 %2$@…）：%3$@";
+"cred.unreadable" = "%1$@ 憑證無法讀取：%2$@";
+"cred.proxyManaged" = "%@ 由代理工具託管，請保持 Claude Code 執行以更新額度資料";
+
+/* ===== 憑證錯誤的具體成因 ===== */
+"cred.detail.kimiRelogin" = "缺少 refresh_token，請執行 kimi login";
+"cred.detail.cursorRelogin" = "缺少 refresh_token，請重新登入 Cursor";
+"cred.detail.cursorExpired" = "session expired，請重新登入 Cursor";
+"cred.detail.geminiRelogin" = "缺少 refresh_token，請重新執行 gemini auth";
+"cred.detail.geminiClientMissing" = "登入已過期；續期需設定 %1$@ 與 %2$@，或重新執行 gemini auth";
+"cred.detail.invalid" = "憑證已失效，請重新登入";
+
+/* ===== 通知。%1$@ provider/額度名，%2$@ 百分比或分鐘數 ===== */
+"notify.exhausted.title" = "%@ 額度已用盡";
+"notify.exhausted.body" = "%1$@ 已使用 %2$@%%，等待額度重設。";
+"notify.warning.title" = "%@ 額度即將用盡";
+"notify.warning.body" = "%1$@ 已使用 %2$@%%。";
+"notify.reset.title" = "%@ 額度即將重設";
+"notify.reset.body" = "%1$@ 將在約 %2$d 分鐘後重設。";
+
+/* ===== 面板 ===== */
+"panel.subtitle" = "本機擷取 · 資料僅存於這台 Mac";
+"action.retry" = "重試";
+"action.back" = "返回";
+"empty.title" = "目前沒有可用的額度資料";
+"empty.noProvider" = "尚未偵測到任何已設定的 provider。請確認 Claude Code、Codex 等工具已登入。";
+
+/* ===== 設定頁 ===== */
+"settings.title" = "設定";
+"settings.section.general" = "一般";
+"settings.section.notifications" = "通知";
+"settings.section.about" = "關於";
+"settings.language" = "語言";
+"settings.launchAtLogin" = "登入時啟動";
+"settings.showDockIcon" = "在 Dock 顯示圖示";
+"settings.quotaNotifications" = "額度通知";
+"settings.notificationsFootnote" = "由本機擷取觸發，不會上傳額度資料";
+"settings.warningThreshold" = "接近上限";
+"settings.exhaustedThreshold" = "達到上限";
+"settings.resetReminder" = "額度即將重設";
+"settings.leadMinutes" = "提前 %d 分鐘";
+"settings.sendTestNotification" = "傳送測試通知";
+"settings.version" = "版本";
+"settings.quit" = "結束 QuotaPal";
+"settings.launchAtLoginFailed" = "設定登入時啟動失敗：%@";
+"settings.dockIconFailed" = "設定 Dock 圖示失敗，請重新啟動 QuotaPal 後再試。";
+
+/* ===== 通知權限與測試通知 ===== */
+"notifyPerm.denied" = "尚未開啟通知權限，請在系統設定中允許 QuotaPal 通知。";
+"notifyPerm.requestFailed" = "請求通知權限失敗：%@";
+"notifyPerm.notGranted" = "尚未開啟通知權限，請先允許 QuotaPal 通知。";
+"notifyTest.title" = "QuotaPal 通知已開啟";
+"notifyTest.body" = "之後達到額度門檻或即將重設時，會透過本機通知提醒你。";
+"notifyTest.failed" = "傳送測試通知失敗：%@";

@@ -1,6 +1,127 @@
-/* Language selection */
+/* ===== Language selection ===== */
 "language.system" = "System";
 
-/* Probe: verifies three-language switching */
+/* ===== Visual status (spec §3.1) ===== */
+"status.ample" = "Ample";
+"status.watch" = "Watch";
+"status.tight" = "Tight";
+"status.low" = "Low";
+"status.depleted" = "Depleted";
+"status.stale" = "Stale";
+"status.unavailable" = "Unavailable";
+
+/* ===== Billing kind ===== */
+"billing.plan" = "Plan";
+"billing.api" = "API";
+
+/* ===== Card ===== */
+"card.quotaSection" = "Quota";
+"card.apiQuota" = "API quota";
+"card.noData" = "No data yet";
+"card.unavailable" = "Unavailable";
+"card.available" = "Available";
+
+/* ===== Countdown. suffix follows the duration; empty when omitSuffix ===== */
+"countdown.suffix" = " until reset";
+"countdown.soon" = "Resetting soon";
+"countdown.days" = "%dd";
+"countdown.hoursMinutes" = "%1$dh %2$dm";
+"countdown.minutes" = "%dm";
+
+/* ===== Connection state. %@ is the update time ===== */
+"conn.connected" = "Connected · updated %@";
+"conn.stale" = "Awaiting refresh";
+"conn.error" = "Connection issue · showing last data";
+
+/* ===== Actions ===== */
+"action.refresh" = "Refresh";
+
+/* ===== Accessibility ===== */
+"a11y.remainingQuota" = "Remaining quota";
+"a11y.noData" = "No data";
+
+/* ===== Why there is no data, and what you can do ===== */
+"failure.needsLogin.title" = "Sign-in required";
+"failure.needsLogin.hint" = "Appears once you sign in to that tool";
+"failure.needsReLogin.title" = "Sign in again";
+"failure.needsReLogin.hint" = "Sign in to that tool again";
+"failure.needsAPIKey.title" = "API key unusable";
+"failure.needsAPIKey.hint" = "Check the API key in your local config";
+"failure.proxyManaged.title" = "Managed by a proxy";
+"failure.proxyManaged.hint" = "Keep Claude Code running to refresh data";
+"failure.temporary.title" = "Data temporarily unavailable";
+
+/* ===== Probe: verifies three-language switching ===== */
 "probe.subscription" = "Subscription";
 "probe.fiveHour" = "5-hour limit";
+
+/* ===== Quota windows. %@ is hours (may be fractional), %d is days ===== */
+"quota.fiveHour" = "5-hour limit";
+"quota.weekly" = "Weekly limit";
+"quota.hours" = "%@-hour limit";
+"quota.days" = "%d-day limit";
+
+/* ===== Provider description ===== */
+"provider.localCollection" = "Local collection";
+
+/* ===== Collector errors. %d status code, %@ decode detail ===== */
+"collect.httpError" = "API returned %d";
+"collect.decodeError" = "Could not parse response: %@";
+
+/* ===== Credential errors. %1$@ is the tool name ===== */
+"cred.notFound" = "%@ is not signed in or not installed";
+"cred.missingAPIKey" = "%1$@ is missing %2$@, and no API key was found in local config: %3$@";
+"cred.unsupportedAPIKey" = "%1$@ API key is not a Token Plan key (expected %2$@…): %3$@";
+"cred.unreadable" = "Could not read %1$@ credentials: %2$@";
+"cred.proxyManaged" = "%@ is managed by a proxy tool; keep Claude Code running to refresh quota data";
+
+/* ===== Specific credential failures ===== */
+"cred.detail.kimiRelogin" = "refresh_token missing — run kimi login";
+"cred.detail.cursorRelogin" = "refresh_token missing — sign in to Cursor again";
+"cred.detail.cursorExpired" = "session expired — sign in to Cursor again";
+"cred.detail.geminiRelogin" = "refresh_token missing — run gemini auth again";
+"cred.detail.geminiClientMissing" = "Sign-in expired. Renewing needs %1$@ and %2$@, or run gemini auth again";
+"cred.detail.invalid" = "Credentials are no longer valid — sign in again";
+
+/* ===== Notifications. %1$@ provider/quota name, %2$@ percent or minutes ===== */
+"notify.exhausted.title" = "%@ quota used up";
+"notify.exhausted.body" = "%1$@ is at %2$@%% — waiting for the reset.";
+"notify.warning.title" = "%@ quota running low";
+"notify.warning.body" = "%1$@ is at %2$@%%.";
+"notify.reset.title" = "%@ quota resets soon";
+"notify.reset.body" = "%1$@ resets in about %2$d minutes.";
+
+/* ===== Panel ===== */
+"panel.subtitle" = "Collected locally · stays on this Mac";
+"action.retry" = "Retry";
+"action.back" = "Back";
+"empty.title" = "No quota data available";
+"empty.noProvider" = "No configured provider detected. Make sure tools such as Claude Code or Codex are signed in.";
+
+/* ===== Settings ===== */
+"settings.title" = "Settings";
+"settings.section.general" = "General";
+"settings.section.notifications" = "Notifications";
+"settings.section.about" = "About";
+"settings.language" = "Language";
+"settings.launchAtLogin" = "Launch at login";
+"settings.showDockIcon" = "Show icon in Dock";
+"settings.quotaNotifications" = "Quota notifications";
+"settings.notificationsFootnote" = "Triggered by local collection; no quota data is uploaded";
+"settings.warningThreshold" = "Approaching limit";
+"settings.exhaustedThreshold" = "Limit reached";
+"settings.resetReminder" = "Quota resets soon";
+"settings.leadMinutes" = "%d minutes early";
+"settings.sendTestNotification" = "Send a test notification";
+"settings.version" = "Version";
+"settings.quit" = "Quit QuotaPal";
+"settings.launchAtLoginFailed" = "Could not set launch at login: %@";
+"settings.dockIconFailed" = "Could not change the Dock icon. Restart QuotaPal and try again.";
+
+/* ===== Notification permission and test notification ===== */
+"notifyPerm.denied" = "Notifications are off. Allow QuotaPal notifications in System Settings.";
+"notifyPerm.requestFailed" = "Could not request notification permission: %@";
+"notifyPerm.notGranted" = "Notifications are off. Allow QuotaPal notifications first.";
+"notifyTest.title" = "QuotaPal notifications are on";
+"notifyTest.body" = "You'll be notified locally when a quota hits its threshold or is about to reset.";
+"notifyTest.failed" = "Could not send the test notification: %@";
