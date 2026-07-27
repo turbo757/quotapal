@@ -12,9 +12,10 @@ Provider credentials stay on the Mac.
 
 > Current version: **1.0.0 macOS local release**. The 1.0 source tree does not
 > contain an iOS target, LAN server, pairing, Bonjour, or cross-network runtime.
->
-> The application interface is currently Simplified Chinese only. Localization
-> is not yet implemented; see the screenshot above for what to expect.
+
+The interface is available in English, Simplified Chinese, and Traditional
+Chinese. It follows your system language by default, and you can pick one on
+first launch or later in Settings — no restart needed.
 
 ## What works
 
@@ -24,6 +25,7 @@ Provider credentials stay on the Mac.
 - Claude Code statusline bridge with API fallback.
 - Codex local OAuth usage collection.
 - Local quota threshold and reset notifications.
+- English, Simplified Chinese, and Traditional Chinese interface.
 
 ### Provider status
 

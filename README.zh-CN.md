@@ -7,10 +7,13 @@
 QuotaPal 读取你已在这台 Mac 上登录的 AI 工具的用量额度，把快照存在本地，
 并通过原生菜单栏界面展示。Provider 凭据不离开这台 Mac。
 
-<img src="./docs/images/menubar-panel.png" alt="QuotaPal 菜单栏面板" width="380">
+<img src="./docs/images/menubar-panel-zh.png" alt="QuotaPal 菜单栏面板" width="380">
 
 > 当前版本：**1.0.0 macOS 本地版**。1.0 源码树不含 iOS target、LAN server、
 > 配对、Bonjour 或跨网运行时。
+
+界面支持简体中文、繁體中文与英文，默认跟随系统语言。首次启动可选择，
+之后也能在设置页更改，切换后立即生效，无需重启。
 
 ## 已实现
 
@@ -20,6 +23,7 @@ QuotaPal 读取你已在这台 Mac 上登录的 AI 工具的用量额度，把�
 - Claude Code statusline 桥接，并在桥接数据陈旧时回退 API。
 - Codex 本地 OAuth 用量采集。
 - 本地额度阈值与重置通知。
+- 界面支持简体中文、繁體中文与英文。
 
 ### Provider 状态
 
