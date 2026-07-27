@@ -125,3 +125,11 @@
 "notifyTest.title" = "QuotaPal notifications are on";
 "notifyTest.body" = "You'll be notified locally when a quota hits its threshold or is about to reset.";
 "notifyTest.failed" = "Could not send the test notification: %@";
+
+/* ===== First-run welcome ===== */
+"welcome.title" = "Welcome to QuotaPal";
+"welcome.subtitle" = "Check what's left of your AI tool quotas, right from the menu bar.";
+"welcome.bullet.local" = "Reads tools you're already signed in to; credentials stay on this Mac";
+"welcome.bullet.menubar" = "Lives in the menu bar and warns you locally before you run out";
+"welcome.language" = "Language";
+"welcome.getStarted" = "Get started";

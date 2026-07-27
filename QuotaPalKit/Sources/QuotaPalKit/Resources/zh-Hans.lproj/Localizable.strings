@@ -125,3 +125,11 @@
 "notifyTest.title" = "QuotaPal 通知已开启";
 "notifyTest.body" = "后续达到额度阈值或即将刷新时，会通过本机通知提醒你。";
 "notifyTest.failed" = "发送测试通知失败：%@";
+
+/* ===== 首次启动欢迎页 ===== */
+"welcome.title" = "欢迎使用 QuotaPal";
+"welcome.subtitle" = "在菜单栏随时查看各 AI 工具的剩余额度。";
+"welcome.bullet.local" = "读取本机已登录的工具，凭据不离开这台 Mac";
+"welcome.bullet.menubar" = "菜单栏常驻，额度快用完时本地提醒";
+"welcome.language" = "界面语言";
+"welcome.getStarted" = "开始使用";

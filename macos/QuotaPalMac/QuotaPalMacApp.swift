@@ -19,10 +19,15 @@ import QuotaPalStore   // GRDBQuotaStore（macOS 专属持久化包）
 /// 菜单栏常驻；Dock 图标由设置页偏好控制。关闭窗口不退出 app（采集继续后台）。
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
+    /// 首启欢迎页。菜单栏 App 不主动弹窗的话，用户装完看不到任何界面，
+    /// 也就没机会选语言，故此处主动展示一次。
+    private let welcome = WelcomeWindowController()
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         Task { await DockIconVisibility.applyCurrentPreference() }
         // 前台运行时也展示额度提醒；delegate 必须在启动阶段设置。
         UNUserNotificationCenter.current().delegate = self
+        welcome.presentIfNeeded()
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
 

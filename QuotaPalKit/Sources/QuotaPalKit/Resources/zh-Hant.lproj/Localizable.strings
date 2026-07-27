@@ -128,3 +128,11 @@
 "notifyTest.title" = "QuotaPal 通知已開啟";
 "notifyTest.body" = "之後達到額度門檻或即將重設時，會透過本機通知提醒你。";
 "notifyTest.failed" = "傳送測試通知失敗：%@";
+
+/* ===== 首次啟動歡迎頁 ===== */
+"welcome.title" = "歡迎使用 QuotaPal";
+"welcome.subtitle" = "在選單列隨時查看各 AI 工具的剩餘額度。";
+"welcome.bullet.local" = "讀取本機已登入的工具，憑證不離開這台 Mac";
+"welcome.bullet.menubar" = "選單列常駐，額度快用完時本機提醒";
+"welcome.language" = "介面語言";
+"welcome.getStarted" = "開始使用";
