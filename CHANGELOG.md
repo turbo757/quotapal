@@ -12,12 +12,16 @@
 - **凭据自动续期**：Claude 与 Codex 的 access token 过期或距到期不足 5 分钟时，自动用 refresh_token 换新并原子写回来源（Keychain `Claude Code-credentials` / `~/.codex/auth.json`），写回只更新 token 相关字段并保留其余键。对应工具未运行时也能保持配额同步。
 - **采集失败原因分类**：`CollectFailureKind` 把失败归为 11 种技术成因并随文本一起落库（`provider_state.last_error_kind`，迁移 `v4`）；`CollectFailureDisplay` 再按「用户能做什么」折叠成五组对外展示。
 - **通栏刻度进度条**：菜单栏紧凑卡改用带 0/50/90/100 刻度的通栏条，游标指示剩余量，替代原先右侧 60×4 填充小条。
+- **三语界面**：支持英文、简体中文与繁體中文，默认跟随系统语言；切换即时生效，无需重启。文案集中在 `QuotaPalKit/Resources/*.lproj`，App target 共用同一份表，避免两个 bundle 各存一份、切换时只生效一半。
+- **首次启动欢迎页**：菜单栏应用平时无窗口，首启若不主动弹窗用户便无从选择语言。新增独立窗口介绍功能并选择界面语言，仅在从未选过时出现。
 
 ### Changed
 - **百分比口径改为剩余量**：面板显示剩余而非已用。数据层、SQLite 历史与通知账本仍存已用量，仅在 `CardMapping` 映射时反转，`DisplayStatus` 阈值与配色口径不变。
 - **未配置 provider 不再进面板**：本机没有凭据的 provider 直接隐藏，不占「不可用」占位卡；配置了但采集失败的仍然展示，避免故障被静默隐藏。
 - **面板高度自适应**：popover 在 180–640pt 之间随卡片数量收缩，不再固定 560。
 - **紧凑卡卡面**：补上独立圆角卡面与描边，与设计稿一致。
+- **额度展示名改在渲染时推导**：此前展示名在采集时定型并写入快照 JSON，切换语言后旧快照仍显示落库时的语言，历史样本也会因语言不同被当成两条不同的额度线。`GenericQuota` 增加可选 `windowSeconds` 随快照落库（Codex 的 `primary`/`secondary` 含义随套餐变化，只能靠窗口长度判定），展示名改由 `QuotaLabel` 按 `(name, windowSeconds)` 在渲染时推导；老快照缺该字段时回退落库文案，无需数据迁移。
+- **设置页语言选择器接通真实机制**：原为预埋空壳，写的是自己的键且带 TODO 说明「需重建 NSApp 才能换 Bundle」，还列了并无译文的「日本語」，选了只会显示简体。
 
 ### Fixed
 - **Claude / Codex 额度停止同步**：根因是凭据读取只读不刷新，access token 过期后 usage 接口返回 401。修复后实测由 401 恢复 200。
@@ -28,6 +32,8 @@
 - **MiniMax 占位符 key 被判为「key 类型不对」**：`sk-xxx` 一类文档占位符按未配置处理；真实但类型不对的 key 仍会提示。
 - **Codex `last_refresh` 时间格式**：写回 `auth.json` 时对齐 Codex 自身的 ISO8601 小数秒形状。
 - **刻度条绘制**：游标深色光环原用居中 `stroke` 会把 2pt 宽本体几乎吃光；角标在 328pt 条宽下 `90%` 与 `100%` 重叠。已改为外扩底衬并将角标缩至 8pt。
+- **主额度排序在繁體下失效**：`CardMapping.isShortPeriod` 靠 `name.contains("小时")` 判断短周期，而繁體是「小時」。现同时匹配简体、繁體与英文三种写法。
+- **移除硬编码的 Gemini OAuth client secret**：`GOCSPX-` 形态的 secret 属 GitHub Secret Scanning 内置识别模式，公开仓库推送会被拦截并触发 Google 侧吊销。改为仅从 `GEMINI_CLIENT_ID` / `GEMINI_CLIENT_SECRET` 读取。仓库密钥扫描规则同步补入 Google 凭据模式——原规则不覆盖，该 secret 才得以在源码里存续一个多月而扫描始终为绿。
 
 ---
 
