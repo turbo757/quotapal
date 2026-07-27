@@ -46,7 +46,7 @@
 "failure.needsReLogin.title" = "Sign in again";
 "failure.needsReLogin.hint" = "Sign in to that tool again";
 "failure.needsAPIKey.title" = "API key unusable";
-"failure.needsAPIKey.hint" = "Check the API key in your local config";
+"failure.needsAPIKey.hint" = "Check your local API key";
 "failure.proxyManaged.title" = "Managed by a proxy";
 "failure.proxyManaged.hint" = "Keep Claude Code running to refresh data";
 "failure.temporary.title" = "Data temporarily unavailable";
